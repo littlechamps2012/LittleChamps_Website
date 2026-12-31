@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp details | Little Champs</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Montserrat, Verdana, sans-serif; line-height: 1.7; background: #f1fbf9; color: #063c37; overflow-wrap: break-word; }
+  nav, .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.5rem; padding: .7rem 4%; font-size: .85rem; }
+  nav { background: #063c37; }
+  nav a { color: #fff; text-decoration: none; }
+  .tabs { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+  .tabs a { color: #a8235f; text-decoration: none; font-weight: 600; }
+  .banner { display: block; width: 100%; height: 55vh; object-fit: cover; background: #063c37; }
+  main { max-width: 65rem; margin: auto; padding: 1rem; }
+  section { scroll-margin-top: 5rem; }
+  h2 { color: #a8235f; }
+  .button { display: inline-block; background: #a8235f; color: #fff; padding: .6rem 2rem; border-radius: 2rem; text-decoration: none; }
+  .row { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .row:nth-of-type(even) { flex-direction: row-reverse; }
+  .row > div { flex: 1 1 18rem; min-width: 0; }
+  .row > img { flex: 1 1 16rem; min-width: 0; height: 240px; object-fit: cover; border-radius: .6rem; }
+  .day { background: #fff; border-left: 5px solid #a8235f; border-radius: .6rem; padding: 1rem; }
+  .day b { color: #a8235f; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { border: 1px solid #cfe3df; padding: .5rem .8rem; text-align: left; }
+  th { background: #063c37; color: #fff; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .yes, .no { list-style: none; padding: 0; }
+  .yes li::before { content: "✔ "; color: #3a9d45; }
+  .no li::before { content: "⊖ "; color: #d9534f; }
+  @media (max-width: 600px) {
+    .banner { height: 35vh; }
+    .row > img { flex-basis: 100%; height: 200px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="camps.html">CAMPS</a>
+  <a href="register.html">REGISTER</a><a href="feedback.html">FEEDBACK</a><a href="contact.html">CONTACT</a>
+</nav>
+<div id="page"></div>
+<script src="camps.js"></script>
+<script>
+  // addEventListener waits until all the camp files have loaded
+  window.addEventListener('load', () => {
+    const chosen = new URLSearchParams(location.search).get('name');
+    const c = (camps.find(x => x[0] === chosen) || camps[0])[8];
+    const file = c.name.toLowerCase();
+    const items = list => list.map(i => `<li>${i}</li>`).join('');
+    const withPhoto = (n, content) =>
+      `<div class="row"><div>${content}</div><img src="${file}${n}.jpg" alt="${c.name}" onerror="this.remove()"></div>`;
+
+    const rows = c.carry.map(x => Array.isArray(x) && x.length === 1
+      ? `<tr><th>${x[0]}</th></tr>`
+      : `<tr><td>${[].concat(x)[0]}</td></tr>`).join('');
+
+    const sections = [
+      ['Overview', withPhoto(1, `<p>${c.overview}</p>`)],
+      ['Dates & Fees', withPhoto(2, `<p>${c.dates.join('<br>')}</p><p><b>Fees:</b> ${c.price}</p>`)],
+      ['Itinerary', c.itinerary.map(([day, text], i) =>
+        withPhoto(i + 3, `<div class="day"><b>${day}</b><p>${text}</p></div>`)).join('')],
+      ['Included / Not Included', `<div class="two">
+         <div><h3>Included</h3><ul class="yes">${items(c.included)}</ul></div>
+         <div><h3>Not included</h3><ul class="no">${items(c.notIncluded)}</ul></div></div>`],
+      ['Things to Carry', `<table>${rows}</table>`],
+    ];
+
+    document.getElementById('page').innerHTML = `
+      <img class="banner" src="${file}.jpg" alt="${c.name}">
+      <div class="tabs">${sections.map((s, i) => `<a href="#s${i}">${s[0]}</a>`).join('')}</div>
+      <main>
+        <h1>${c.name}</h1>
+        <p>${c.duration} • ${c.age}</p>
+        <a class="button" href="${c.link}" target="_blank">Book Now</a>
+        ${sections.map((s, i) => `<section id="s${i}"><h2>${s[0]}</h2>${s[1]}</section>`).join('')}
+      </main>`;
+  });
+</script>
+</body>
+</html>

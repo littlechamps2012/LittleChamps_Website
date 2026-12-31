@@ -1,0 +1,75 @@
+addCamp({
+  name: `Pench`,
+  type: `adventure`,   // or summer
+  price: `₹29,800 + 5%GST`,
+  duration: `4 Nights 5 Days`,
+  age: `Students 10–18 yrs`,
+  link: `LINK-2`,
+  dates: [`24 March - 28 March`, `28 April - 2 May`],
+  overview: `Write a few lines about this camp.`,
+  itinerary: [
+    [`Day 1: Into the Wild!`, `Our journey begins with arrival at Nagpur, followed by a road transfer to Pench, with breakfast served en route or on arrival. Participants will then check in at the resort and enjoy lunch before an orientation session and safety briefing. As evening descends, a lakeside nature walk and an introductory session on jungle ecology and wildlife behaviour will offer a first glimpse into the secrets of the forest. The day concludes with dinner and an overnight stay.<br><br>
+Meals: Dinner`],
+    [`Day 2: Tracks and Trails`, `After a morning breakfast, participants will delve into hands-on learning, discovering the art of pugmark casting, exploring animal tracking techniques and understanding the camera traps used in wildlife research. Lunch at the resort will be followed by an afternoon jungle safari inside Pench National Park, revealing its diverse habitats and wildlife. An evening reflection session and discussion on conservation will precede dinner and a restful night.<br><br>
+
+Meals: Breakfast, Lunch, Evening Snacks & Dinner`],
+    [`Day 3: Dawn to Firelight!`, `An early morning jungle safari offers the finest opportunity to observe wildlife in action, after which participants will return for breakfast and rest. A post-lunch village visit will provide insight into local communities and their coexistence with the forests. The evening brings team bonding activities, high tea and a campfire enriched with storytelling and reflections, followed by dinner and an overnight stay.<br><br>
+
+Meals: Breakfast, Lunch, Evening Snacks & Dinner`],
+    [`Day 4: The Survivors Quest!`, `Following breakfast, participants will embark on Survivor Quest, a team-based challenge featuring activities such as problem-solving tasks, strategy games and leadership missions. A nature trail and bird-watching session woven into the experience will allow students to observe forest life closely. The camp concludes with a closing reflection session and feedback, after which participants will depart for Nagpur for their onward journey by train or flight.<br><br>
+
+Meals: Breakfast, Lunch, Evening Snacks & Dinner`],
+      ],
+    included: [
+    `AC Bus travel from Nagpur to Pench and back`,
+    `Shared tent stay, with separate tents for boys and girls`,
+    `All adventure activities in the itinerary`,
+    `Trained camp leaders with first aid`,
+  ],
+  notIncluded: [
+    `Travel to and from Nagpur (flight or train)`,
+    `Meals during travel, and any meal not listed as included`,
+    `Bottled water, cold drinks and snacks`,
+    `Personal and medical expenses`,
+    `Optional or extra activities`,
+    `Extra costs due to weather or other events beyond our control`,
+    `GST`,
+  ],
+      carry: [
+    [`Bags`],
+    `Haversack (50–70 L) or trolley bag`,
+    `Small shoulder bag`,
+    [`Clothing`],
+    `Track pants`,
+    `T-shirts / tops`,
+    `Undergarments`,
+    `Nightwear`,
+    `Thermal wear`,
+    `Warm jacket`,
+    `Woollen clothes / sweaters`,
+    `Sweatshirt`,
+    `Shawl`,
+    `Hand gloves`,
+    `Sun cap / hat`,
+    [`Footwear`],
+    `Sports shoes`,
+    `Floaters`,
+    `Socks (include woollen)`,
+    [`Toiletries and care`],
+    `Towel`,
+    `Napkins / handkerchiefs`,
+    `Odomos`,
+    `Sanitizer`,
+    [`Other essentials`],
+    `Sunglasses`,
+    `Water bottle`,
+    `Torch with fresh batteries`,
+    `Extra polythene bags for used or wet clothes`,
+    `Pen`,
+    `Small diary`,
+    [`Important`],
+    `Money for travel meals and shopping (around ₹2,000)`,
+    `Personal medicine, if any, with a note of the child’s name, dose, time and quantity (no extra medicine)`,
+    `Original photo ID (Aadhaar or Passport), compulsory for the flight`,
+  ],
+});

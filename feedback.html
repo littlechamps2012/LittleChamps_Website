@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback | Little Champs</title>
+<style>
+  body { margin: 0; font-family: Montserrat, Verdana, sans-serif; background: #f1fbf9; color: #063c37; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: .8rem 3%; background: #063c37; font-size: .8rem; }
+  nav a { color: #fff; text-decoration: none; }
+  main { padding: 1rem 4%; }
+  h1 { text-align: center; }
+  .gallery { columns: 240px; column-gap: 1rem; }
+  .card { break-inside: avoid; margin-bottom: 1rem; padding: 1.2rem; text-align: center;
+          background: #fff; border: 1px solid #e3ecea; border-radius: .5rem; }
+  .card span { display: block; color: #ffb000; }
+  .card p { font-size: .85rem; line-height: 1.6; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { border: 0; background: none; color: #a8235f; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="camps.html">CAMPS</a>
+  <a href="register.html">REGISTER</a><a href="feedback.html">FEEDBACK</a><a href="contact.html">CONTACT</a>
+</nav>
+<main>
+  <h1>What parents say</h1>
+  <div id="list"></div>
+</main>
+<script>
+  // year, name, camp, feedback. Use the ` mark around the words.
+  const feedback = [
+    [2026, `Parent name`, `Camp name`, `Feedback goes here.`],
+    [2025, `Jiyan Lodha's Parent`, `Panchgani`, `Jiyaan's
+ first outdoor residential camp was a rollercoaster of emotions for us parents. 
+We had loads of questions swirling in our minds: 
+How would he manage alone?
+ Would he get enough attention among so many kids? 
+Would he participate in all activities? 
+And most importantly, would he eat properly? 
+Thankfully, the *Adventure Mantra* team addressed all our concerns.
+
+As they say, *the first experience often determines if you'll do something again* . 
+
+For Jiyaan, this camp was incredible. 
+He made new friends, had his best buddy with him, enjoyed the meals, took care of his things, and gained confidence. 
+And he wasn't alone; almost 70% of the campers were having their first residential experience too.
+
+A big shout-out for Trupti dhoot , Shweta, Akshay, and the whole team: Thank you for giving *Jiyaan lodha* such an amazing memory..
+He can't wait for the next adventure!`],
+    [2024, `Parent name`, `Camp name`, `Feedback goes here.`],
+  ];
+
+  const years = [...new Set(feedback.map(f => f[0]))].sort((a, b) => b - a);
+  years.forEach(year => {
+    const cards = feedback.filter(f => f[0] === year).map(([y, name, camp, words]) =>
+   `<div class="card"><b>${name}</b><span>★★★★★</span><p class="clamp">${words}</p>${words.length > 120 ? `<button class="more" onclick="this.textContent = this.previousElementSibling.classList.toggle('clamp') ? 'Read more' : 'Read less'">Read more</button>` : ''}</div>`).join('');
+    document.getElementById('list').innerHTML += `<h2>${year}</h2><div class="gallery">${cards}</div>`;
+  });
+</script>
+</body>
+</html>
